@@ -1,0 +1,133 @@
+name: Update EPG
+
+# 每天 04:30（北京时间，UTC+8）运行 = 前一天 20:30 UTC。
+# 也可在 Actions 页面手动触发（workflow_dispatch）。
+on:
+  schedule:
+    - cron: '30 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-epg
+  cancel-in-progress: false
+
+jobs:
+  update-epg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout zsq92-patch-1
+        uses: actions/checkout@v4
+        with:
+          ref: zsq92-patch-1
+
+      - name: Download upstream EPG
+        run: |
+          set -euo pipefail
+          URL1="https://gh-proxy.org/https://raw.githubusercontent.com/sumingyd/xml/main/epg.xml.gz"
+          URL2="https://raw.githubusercontent.com/sumingyd/xml/main/epg.xml.gz"
+          curl -fsSL --retry 3 --retry-delay 10 --connect-timeout 20 --max-time 300 -o /tmp/upstream.xml.gz "$URL1" \
+            || curl -fsSL --retry 3 --retry-delay 10 --connect-timeout 20 --max-time 300 -o /tmp/upstream.xml.gz "$URL2"
+          gzip -t /tmp/upstream.xml.gz
+          ls -l /tmp/upstream.xml.gz
+
+      - name: Trim EPG for playlist channels
+        run: |
+          python3 - <<'PY'
+          import gzip, re
+          from datetime import datetime, timedelta, timezone
+
+          wanted = set()
+          with open('playlist.m3u', 'r', encoding='utf-8', errors='replace') as f:
+              for line in f:
+                  if line.startswith('#EXTINF'):
+                      m = re.search(r'tvg-id="([^"]*)"', line)
+                      if m and m.group(1):
+                          wanted.add(m.group(1).encode('utf-8'))
+          print('playlist tvg-ids:', len(wanted))
+
+          cst = timezone(timedelta(hours=8))
+          now = datetime.now(cst)
+          day0 = now.replace(hour=0, minute=0, second=0, microsecond=0)
+          frm = (day0 - timedelta(days=1)).strftime('%Y%m%d000000').encode()
+          to = (day0 + timedelta(days=3)).strftime('%Y%m%d235959').encode()
+
+          re_ch = re.compile(rb'<channel\s+id="([^"]*)"')
+          re_pr = re.compile(rb'<programme\s+[^>]*')
+          re_chattr = re.compile(rb'channel="([^"]*)"')
+          re_st = re.compile(rb'start="(\d{14})')
+
+          state = None
+          nch = npr = 0
+
+          with gzip.open('/tmp/upstream.xml.gz', 'rb') as src, \
+                  open('epg.xml.gz', 'wb') as raw, \
+                  gzip.GzipFile(filename='', mode='wb', fileobj=raw, compresslevel=9, mtime=0) as dst:
+              for line in src:
+                  s = line.lstrip()
+                  if state == 'ch_keep':
+                      dst.write(line)
+                      if b'</channel>' in line:
+                          state = None
+                      continue
+                  if state == 'ch_skip':
+                      if b'</channel>' in line:
+                          state = None
+                      continue
+                  if state == 'pr_keep':
+                      dst.write(line)
+                      if b'</programme>' in line:
+                          state = None
+                      continue
+                  if state == 'pr_skip':
+                      if b'</programme>' in line:
+                          state = None
+                      continue
+                  if s.startswith(b'<?xml') or s.startswith(b'<tv ') or s.startswith(b'</tv>'):
+                      dst.write(line)
+                      continue
+                  if s.startswith(b'<channel '):
+                      m = re_ch.search(s)
+                      keep = bool(m and m.group(1) in wanted)
+                      if keep:
+                          nch += 1
+                          dst.write(line)
+                          if b'</channel>' not in line:
+                              state = 'ch_keep'
+                      elif b'</channel>' not in line:
+                          state = 'ch_skip'
+                      continue
+                  if s.startswith(b'<programme '):
+                      m = re_pr.match(s)
+                      ch = re_chattr.search(m.group(0)) if m else None
+                      st = re_st.search(m.group(0)) if m else None
+                      keep = bool(ch and st and ch.group(1) in wanted and frm <= st.group(1) <= to)
+                      if keep:
+                          npr += 1
+                          dst.write(line)
+                          if b'</programme>' not in line:
+                              state = 'pr_keep'
+                      elif b'</programme>' not in line:
+                          state = 'pr_skip'
+                      continue
+
+          print('channels:', nch, 'programmes:', npr, 'window:', frm.decode(), to.decode())
+          if nch < 100 or npr < 5000:
+              raise SystemExit('trimmed EPG looks wrong (channels=%d, programmes=%d), abort' % (nch, npr))
+          PY
+
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add epg.xml.gz
+          if git diff --cached --quiet; then
+            echo "EPG unchanged, skip commit"
+            exit 0
+          fi
+          git commit -m "chore: 自动更新 EPG 数据 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+          git push origin HEAD:zsq92-patch-1
