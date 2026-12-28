@@ -108,9 +108,9 @@ http://192.168.88.1:5140/rtp/239.21.2.187:5002?fcc=150.138.8.132:8027
 #EXTINF:-1 tvg-id="甘肃卫视" tvg-name="甘肃卫视" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/甘肃卫视.png" group-title="⭐卫视频道" tvg-chno="135" tvg-shift="0" catchup="default" catchup-days="7" catchup-source="rtsp://150.138.8.132/PLTV/88888888/224/3221226832/402020797.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" resolution="1920x1080" ,甘肃卫视
 http://192.168.88.1:5140/rtp/239.21.2.22:5002?fcc=150.138.8.132:8027
 #EXTINF:-1 tvg-id="青海卫视" tvg-name="青海卫视" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/青海卫视.png" group-title="⭐卫视频道" tvg-chno="136" tvg-shift="0" catchup="default" catchup-days="7" catchup-source="rtsp://150.138.8.132/PLTV/88888888/224/3221227104/438782477.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" resolution="1920x1080" ,青海卫视
-http://192.168.88.1:5140/rtp/239.21.2.51:5002?fcc=150.138.8.132:8027
+http://192.168.88.1:5140/rtp/239.21.2.85:5002?fcc=150.138.8.132:8027
 #EXTINF:-1 tvg-id="青海卫视" tvg-name="青海卫视" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/青海卫视.png" group-title="⭐卫视频道" tvg-chno="137" tvg-shift="0" catchup="none" catchup-days="0" resolution="1920x1080" ,青海卫视
-#http://192.168.88.1:5140/rtp/239.21.2.85:5002?fcc=150.138.8.132:8027
+#http://192.168.88.1:5140/rtp/239.21.2.51:5002?fcc=150.138.8.132:8027
 #EXTINF:-1 tvg-id="西藏卫视" tvg-name="西藏卫视" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/西藏卫视.png" group-title="⭐卫视频道" tvg-chno="138" tvg-shift="0" catchup="default" catchup-days="7" catchup-source="rtsp://150.138.8.132/PLTV/88888888/224/3221227457/527989391.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" resolution="1920x1080" ,西藏卫视
 http://192.168.88.1:5140/rtp/239.21.2.186:5002?fcc=150.138.8.132:8027
 #EXTINF:-1 tvg-id="西藏卫视" tvg-name="西藏卫视" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/西藏卫视.png" group-title="⭐卫视频道" tvg-chno="139" tvg-shift="0" catchup="none" catchup-days="0" resolution="720x576" ,西藏卫视
@@ -149,6 +149,18 @@ http://192.168.88.1:5140/rtp/239.21.2.179:5002?fcc=150.138.8.132:8027
 #http://192.168.88.1:5140/rtp/239.21.2.157:5002?fcc=150.138.8.132:8027
 #EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视-4K" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/四川卫视4K.png" group-title="4K超高清" tvg-chno="211" tvg-shift="0" catchup="default" catchup-days="7" catchup-source="rtsp://150.138.8.132/PLTV/88888888/224/3221226842/397438339.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" ,四川卫视-4K
 http://192.168.88.1:5140/rtp/239.21.2.185:5002?fcc=150.138.8.132:8027
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV-16 4K" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/CCTV16.png" group-title="4K超高清" tvg-chno="212" tvg-shift="0" catchup="default" catchup-days="7" catchup-source="rtsp://150.138.8.132/PLTV/88888888/224/3221227032/422297679.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" resolution="3840x2160" ,CCTV-16 4K
+http://192.168.88.1:5140/rtp/239.21.2.195:5002?fcc=150.138.8.132:8027
+#EXTINF:-1 tvg-id="天津卫视" tvg-name="天津卫视-4K" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/天津卫视4K.png" group-title="4K超高清" tvg-chno="213" tvg-shift="0" catchup="none" catchup-days="0" resolution="3840x2160" ,天津卫视-4K
+http://192.168.88.1:5140/rtp/239.21.2.197:5002?fcc=150.138.8.132:8027
+#EXTINF:-1 tvg-id="重庆卫视" tvg-name="重庆卫视-4K" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/重庆卫视4K.png" group-title="4K超高清" tvg-chno="214" tvg-shift="0" catchup="none" catchup-days="0" resolution="3840x2160" ,重庆卫视-4K
+http://192.168.88.1:5140/rtp/239.21.2.199:5002?fcc=150.138.8.132:8027
+#EXTINF:-1 tvg-id="辽宁卫视" tvg-name="辽宁卫视-4K" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/辽宁卫视4K.png" group-title="4K超高清" tvg-chno="215" tvg-shift="0" catchup="none" catchup-days="0" resolution="3840x2160" ,辽宁卫视-4K
+http://192.168.88.1:5140/rtp/239.21.2.196:5002?fcc=150.138.8.132:8027
+#EXTINF:-1 tvg-id="贵州卫视" tvg-name="贵州卫视-4K" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/贵州卫视4K.png" group-title="4K超高清" tvg-chno="216" tvg-shift="0" catchup="none" catchup-days="0" resolution="3840x2160" ,贵州卫视-4K
+http://192.168.88.1:5140/rtp/239.21.2.198:5002?fcc=150.138.8.132:8027
+#EXTINF:-1 tvg-id="江西卫视" tvg-name="江西卫视-4K" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/江西卫视4K.png" group-title="4K超高清" tvg-chno="217" tvg-shift="0" catchup="none" catchup-days="0" resolution="3840x2160" ,江西卫视-4K
+http://192.168.88.1:5140/rtp/239.21.2.200:5002?fcc=150.138.8.132:8027
 #EXTINF:-1 tvg-id="金鹰卡通" tvg-name="金鹰卡通" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/金鹰卡通.png" group-title="特色频道" tvg-chno="301" tvg-shift="0" catchup="default" catchup-days="7" catchup-source="rtsp://150.138.8.132/PLTV/88888888/224/3221227164/443837474.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" resolution="1920x1080" ,金鹰卡通
 http://192.168.88.1:5140/rtp/239.21.2.121:5002?fcc=150.138.8.132:8027
 #EXTINF:-1 tvg-id="卡酷少儿" tvg-name="卡酷少儿" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/卡酷少儿.png" group-title="特色频道" tvg-chno="302" tvg-shift="0" catchup="default" catchup-days="7" catchup-source="rtsp://150.138.8.132/PLTV/88888888/224/3221227167/448429701.smil?playseek=${(b)yyyyMMddHHmmss}-${(e)yyyyMMddHHmmss}" resolution="1920x1080" ,卡酷少儿
