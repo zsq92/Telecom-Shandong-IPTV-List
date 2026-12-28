@@ -155,7 +155,7 @@ http://192.168.88.1:5140/rtp/239.21.2.195:5002?fcc=150.138.8.132:8027
 http://192.168.88.1:5140/rtp/239.21.2.197:5002?fcc=150.138.8.132:8027
 #EXTINF:-1 tvg-id="重庆卫视" tvg-name="重庆卫视-4K" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/重庆卫视4K.png" group-title="4K超高清" tvg-chno="214" tvg-shift="0" catchup="none" catchup-days="0" resolution="3840x2160" ,重庆卫视-4K
 http://192.168.88.1:5140/rtp/239.21.2.199:5002?fcc=150.138.8.132:8027
-#EXTINF:-1 tvg-id="辽宁卫视" tvg-name="辽宁卫视-4K" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/辽宁卫视4K.png" group-title="4K超高清" tvg-chno="215" tvg-shift="0" catchup="none" catchup-days="0" resolution="3840x2160" ,辽宁卫视-4K
+#EXTINF:-1 tvg-id="辽宁卫视4K" tvg-name="辽宁卫视-4K" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/辽宁卫视4K.png" group-title="4K超高清" tvg-chno="215" tvg-shift="0" catchup="none" catchup-days="0" resolution="3840x2160" ,辽宁卫视-4K
 http://192.168.88.1:5140/rtp/239.21.2.196:5002?fcc=150.138.8.132:8027
 #EXTINF:-1 tvg-id="贵州卫视" tvg-name="贵州卫视-4K" tvg-logo="https://raw.githubusercontent.com/sumingyd/IPTV-Scanner-Editor-Pro/main/img/贵州卫视4K.png" group-title="4K超高清" tvg-chno="216" tvg-shift="0" catchup="none" catchup-days="0" resolution="3840x2160" ,贵州卫视-4K
 http://192.168.88.1:5140/rtp/239.21.2.198:5002?fcc=150.138.8.132:8027
